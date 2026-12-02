@@ -1,104 +1,122 @@
-<h1 align="center">FakeDeafen</h1>
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d0e12,45:2b2f38,80:8d94a0,100:d8dce3&height=210&section=header&text=FakeDeafen&fontSize=58&fontColor=ffffff&fontAlignY=38&desc=look%20deaf%20in%20vc%20while%20hearing%20all%20the%20tea&descSize=16&descAlignY=62&animation=fadeIn" width="100%" alt="FakeDeafen Banner" />
+
+  <p>
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2600&pause=1000&color=D4D8DF&center=true&vCenter=true&width=580&height=36&lines=pretend+ur+deaf+and+hear+all+the+drama;shows+on+ur+own+screen+too+not+just+theirs;zero+mic+blip+zero+awkward+silence;runs+clean+on+equicord+and+vencord" alt="FakeDeafen Tagline" />
+  </p>
+
+  <p>
+    <a href="https://github.com/itskonv1/fakedeafen/blob/main/LICENSE">
+      <img src="https://img.shields.io/badge/License-GPL%203-1a1c22?style=for-the-badge&logo=gnu&logoColor=d8dce3&labelColor=0e0f13" alt="GPL 3 License" />
+    </a>
+    <img src="https://img.shields.io/badge/Works%20On-Equicord%20%7C%20Vencord-9aa1ad?style=for-the-badge&logo=discord&logoColor=ffffff&labelColor=1a1c22" alt="Equicord and Vencord" />
+    <img src="https://img.shields.io/badge/TypeScript-Strict-c4cad4?style=for-the-badge&logo=typescript&logoColor=1a1c22&labelColor=1a1c22" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Audio%20Cutout-0ms-d8dce3?style=for-the-badge&labelColor=1a1c22" alt="Zero Audio Cutout" />
+  </p>
+</div>
+
+<br />
+
+<h2 align="center">
+  <img src="https://img.icons8.com/fluency-systems-filled/48/d8dce3/headphones.png" width="24" align="absmiddle" alt="Features" />
+  &nbsp;What This Thing Does
+</h2>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=111111&height=200&section=header&text=FakeDeafen&fontSize=60&fontColor=ffffff" width="100%" alt="FakeDeafen Header">
+  most fake deafen plugins mute ur real mic for a split second just to force a packet which cuts ur voice mid sentence and leaves ur own screen looking normal while everyone else sees u deaf
+  <br /><br />
+  this one pushes straight through discord gateway and patches local voice state too so ur own sidebar and call tile match what everyone else sees while ur mic and headphones stay wide open
 </p>
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=24&color=888888&center=true&vCenter=true&width=600&height=50&duration=3000&lines=Fake+Mute+And+Deafen+States;Keep+Your+Local+Audio+Intact;Appear+Video+On+While+Camera+Is+Off" alt="Typing"/>
-</p>
+<br />
 
-<p align="center">
-  <a href="https://github.com/itskonv1/fakedeafen/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-GPL--3.0-black?style=for-the-badge" alt="License: GPL-3.0">
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/badge/Compatibility-Vencord%20%7C%20Equicord-lightgrey?style=for-the-badge" alt="Compatibility">
-  </a>
-</p>
+| | Toggle | Where To Click | What Happens |
+| :---: | :--- | :--- | :--- |
+| <img src="https://img.icons8.com/fluency-systems-filled/48/d8dce3/no-microphone.png" width="22" alt="Fake Mute" /> | **Fake Mute** | Mute arrow menu | shows the muted mic icon to everyone and on ur own screen while u can still talk whenever u feel like it |
+| <img src="https://img.icons8.com/fluency-systems-filled/48/d8dce3/mute.png" width="22" alt="Fake Deafen" /> | **Fake Deafen** | Deafen arrow menu | makes u look totally afk in vc while u hear every single word they say about u |
+| <img src="https://img.icons8.com/fluency-systems-filled/48/d8dce3/video-call.png" width="22" alt="Fake Video" /> | **Fake Video** | Camera arrow menu | shows ur cam icon on in vc while ur real webcam stays completely off |
+| <img src="https://img.icons8.com/fluency-systems-filled/48/d8dce3/synchronize.png" width="22" alt="Direct Push" /> | **Direct Push** | Automatic | sends opcode 4 straight through discord socket with zero mic cutout and zero sound hacks |
 
-<p align="center">
-    <b>Pretend you're muted, deafened, or on camera while your local voice state stays completely untouched. Perfect for listening to every bit of drama without anyone knowing.</b>
-</p>
+<br />
+
+<h2 align="center">
+  <img src="https://img.icons8.com/fluency-systems-filled/48/d8dce3/workflow.png" width="24" align="absmiddle" alt="How It Works" />
+  &nbsp;How It Works
+</h2>
+
+```mermaid
+flowchart LR
+    A[Audio or Video Menu] --> B[Voice State Controller]
+    B --> C[Gateway Socket Opcode 4]
+    C --> D[Everyone Sees Fake Icons]
+    C --> E[Local VoiceStateStore Patch]
+    E --> F[Ur Sidebar and Call Tile Match]
+    B -. stays live .-> G[Real Mic and Headphones]
+```
 
 > [!TIP]
-> Perfect for pretending you're AFK while staying completely in the loop.
+> ur bottom left mute and deafen buttons keep showing ur real mic and speaker state on purpose so u never forget ur mic is still hot while the vc list and call tile show ur fake icons
 
----
-
-<h2 align="center">
-  <img src="https://img.icons8.com/?size=100&id=YSWCDCSF4H3N&format=png&color=888888ff" width="22"> Features
-</h2>
-
-```text
-FakeDeafen Features:
-• Fake Mute    : Appear muted while still talking normally
-• Fake Deafen  : Appear deafened while still hearing everything
-• Fake Video   : Show your camera as enabled without streaming video
-• Auto Mute    : Automatically fake mute when fake deafen is enabled
-• Native Patch : Patches Discord's voice state payload directly
-```
-
----
+<br />
 
 <h2 align="center">
-  <img src="https://img.icons8.com/?size=100&id=YSWCDCSF4H3N&format=png&color=888888ff" width="22"> Installation
+  <img src="https://img.icons8.com/fluency-systems-filled/48/d8dce3/download.png" width="24" align="absmiddle" alt="Install" />
+  &nbsp;How To Install
 </h2>
-
-### Method 1: One-Command Setup (Full Equicord & Plugin Installation)
-
-If you do not have Equicord installed yet, this single command handles the entire setup (clones Equicord, sets up this plugin, installs dependencies, builds, and injects):
-
-**Linux / macOS:**
-```bash
-curl -sSL https://raw.githubusercontent.com/itskonv1/fakedeafen/main/install.sh | bash
-```
-
-**Windows :**
-```cmd
-powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/itskonv1/fakedeafen/main/install.ps1 | iex"
-```
-
-> [!IMPORTANT]
-> Make sure to completely restart Discord (close it from system tray or task manager, then reopen) once the script completes.
-
----
-
-### Method 2: Manual Installation
-
-If you already have a Vencord or Equicord repository clone:
-
-1. Clone this repository into your `src/userplugins` directory:
-   ```bash
-   git clone https://github.com/itskonv1/fakedeafen.git src/userplugins/fakedeafen
-   ```
-2. Install dependencies, build, and inject:
-   ```bash
-   pnpm install --frozen-lockfile
-   pnpm build
-   pnpm inject
-   ```
-3. Restart Discord completely, open settings, and toggle **FakeDeafen** under the **UserPlugins** section.
-
----
-
-<h2 align="center">
-  <img src="https://img.icons8.com/?size=100&id=YSWCDCSF4H3N&format=png&color=888888ff" width="22"> Settings Configuration
-</h2>
-
-You can customize the plugin's behavior under Settings → Plugins → UserPlugins:
-
-```text
-Plugin Settings:
-• Auto Mute : Automatically fake mute whenever Fake Deafen is enabled
-```
-
----
-
-<br>
 
 <p align="center">
-  Developed by <b>@kon</b>.
-  <br><br>
-  Found a bug? Have an idea? Feel free to open an issue or submit a pull request, contributions are always welcome :)
+  clone this into ur equicord or vencord userplugins folder then build and inject
 </p>
+
+```bash
+git clone https://github.com/itskonv1/fakedeafen.git src/userplugins/fakedeafen
+pnpm install --frozen-lockfile
+pnpm build
+pnpm inject
+```
+
+<p align="center">
+  <b>1)</b> close discord fully from system tray and open it back up<br />
+  <b>2)</b> go to user settings then plugins search for <b>FakeDeafen</b> and flip it on<br />
+  <b>3)</b> restart discord once so both voice patches hook in on startup
+</p>
+
+<br />
+
+<h2 align="center">
+  <img src="https://img.icons8.com/fluency-systems-filled/48/d8dce3/settings.png" width="24" align="absmiddle" alt="Settings" />
+  &nbsp;Settings
+</h2>
+
+| Option | Default | What It Does |
+| :--- | :---: | :--- |
+| **Auto Mute** | `On` | turns fake mute on automatically whenever u turn on fake deafen |
+| **Reset On Disconnect** | `Off` | clears all fake flags the second u hop out of a voice channel |
+| **Show Toasts** | `Off` | pops a quick little toast whenever u toggle a fake state |
+
+<br />
+
+<h2 align="center">
+  <img src="https://img.icons8.com/fluency-systems-filled/48/d8dce3/folder-invoices.png" width="24" align="absmiddle" alt="Files" />
+  &nbsp;Project Files
+</h2>
+
+```text
+fakedeafen/
+├── index.tsx        plugin entry context menus and discord patches
+├── voiceState.ts    gateway socket push fake flags and local store overrides
+├── settings.ts      plugin settings and live auto mute hook
+├── types.ts         shared typescript types and override helpers
+└── README.md
+```
+
+<br />
+
+<div align="center">
+  <p>
+    made by <b>@kon</b>
+    <br />
+    if discord breaks a patch after an update just open an issue or drop a pr
+  </p>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:d8dce3,20:8d94a0,55:2b2f38,100:0d0e12&height=110&section=footer" width="100%" alt="FakeDeafen Footer" />
+</div>

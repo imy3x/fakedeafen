@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-export type VoiceStateKey = "selfMute" | "selfDeaf" | "selfVideo";
+export type FakeVoiceFlagKey = "selfMute" | "selfDeaf" | "selfVideo";
 
 export interface FakeVoiceFlags {
     selfMute: boolean;
@@ -13,27 +13,87 @@ export interface FakeVoiceFlags {
 }
 
 export interface VoiceStatePayload {
+    guildId?: string | null;
+    channelId?: string | null;
     selfMute?: boolean;
     selfDeaf?: boolean;
     selfVideo?: boolean;
+    preferredRegion?: string;
+    preferredRegions?: string[];
+    flags?: number;
     [key: string]: unknown;
 }
 
-export function createDefaultFlags(): FakeVoiceFlags {
-    return { selfMute: false, selfDeaf: false, selfVideo: false };
+export type VoiceExtraPayload = Pick<VoiceStatePayload, "preferredRegion" | "preferredRegions" | "flags">;
+
+export interface LocalAudioFlags {
+    selfMute: boolean;
+    selfDeaf: boolean;
 }
 
-export function applyOverrides(
+export interface AudioDeviceContextData {
+    renderInputDevices?: boolean;
+    renderOutputDevices?: boolean;
+}
+
+export interface GatewaySocketLike {
+    voiceStateUpdate?(payload: VoiceStatePayload): void;
+    send?(op: number, data: Record<string, unknown>): void;
+}
+
+export interface GatewayModuleLike {
+    getSocket?(): GatewaySocketLike | undefined;
+}
+
+export const FLAG_LABELS: Record<FakeVoiceFlagKey, string> = {
+    selfMute: "Fake Mute",
+    selfDeaf: "Fake Deafen",
+    selfVideo: "Fake Video",
+};
+
+export function createDefaultFlags(): FakeVoiceFlags {
+    return {
+        selfMute: false,
+        selfDeaf: false,
+        selfVideo: false,
+    };
+}
+
+export function applyVoiceOverrides(
     original: VoiceStatePayload,
     flags: Readonly<FakeVoiceFlags>,
-    autoMute: boolean
+    autoMute: boolean,
 ): VoiceStatePayload {
-    const result = { ...original };
-    if (flags.selfMute) result.selfMute = true;
-    if (flags.selfDeaf) {
-        result.selfDeaf = true;
-        if (autoMute) result.selfMute = true;
+    const next = { ...original };
+    if (flags.selfMute) {
+        next.selfMute = true;
     }
-    if (flags.selfVideo) result.selfVideo = true;
-    return result;
+    if (flags.selfDeaf) {
+        next.selfDeaf = true;
+        if (autoMute) {
+            next.selfMute = true;
+        }
+    }
+    if (flags.selfVideo) {
+        next.selfVideo = true;
+    }
+    return next;
+}
+
+export function applyLocalAudioOverrides(
+    original: LocalAudioFlags,
+    flags: Readonly<FakeVoiceFlags>,
+    autoMute: boolean,
+): LocalAudioFlags {
+    let { selfMute, selfDeaf } = original;
+    if (flags.selfMute) {
+        selfMute = true;
+    }
+    if (flags.selfDeaf) {
+        selfDeaf = true;
+        if (autoMute) {
+            selfMute = true;
+        }
+    }
+    return { selfMute, selfDeaf };
 }

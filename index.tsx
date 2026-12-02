@@ -6,93 +6,106 @@
 
 import definePlugin from "@utils/types";
 import { Menu } from "@webpack/common";
+import type { ReactElement } from "react";
 
-import { VoiceStateService } from "./service";
-import { settings } from "./settings";
-import { applyOverrides, createDefaultFlags, type FakeVoiceFlags, type VoiceStateKey, type VoiceStatePayload } from "./types";
-
-let service: VoiceStateService | null = null;
-let flags: FakeVoiceFlags = createDefaultFlags();
-
-function handleToggle(key: VoiceStateKey): void {
-    flags[key] = !flags[key];
-    service?.triggerUpdate();
-}
+import { setAutoMuteChangeHandler, settings } from "./settings";
+import type { AudioDeviceContextData } from "./types";
+import {
+    getFakeVoiceFlags,
+    handleAutoMuteSettingChange,
+    modifyGatewayVoiceState,
+    modifyLocalVoiceState,
+    resetFakeVoiceState,
+    toggleFakeFlag,
+} from "./voiceState";
 
 export default definePlugin({
     name: "FakeDeafen",
-    description: "Pretend ur deaf while secretly listening to every bit of drama",
-    authors: [{ id: 1128391811136770128n, name: "@kon" }],
+    description: "Appear muted, deafened, or on camera in voice channels while keeping your local audio and mic untouched.",
+    authors: [{ id: 1116331098801180722n, name: "Y3X" }],
     tags: ["Voice", "Privacy"],
 
     settings,
 
     contextMenus: {
-        "audio-device-context"(children, data) {
+        "audio-device-context"(children, data: AudioDeviceContextData | undefined) {
+            const flags = getFakeVoiceFlags();
+            const items: ReactElement[] = [];
+
             if (data?.renderInputDevices) {
-                children.push(
-                    <Menu.MenuSeparator />,
+                items.push(
                     <Menu.MenuCheckboxItem
-                        id="fake-mute"
+                        key="vc-fake-mute"
+                        id="vc-fake-mute"
                         label="Fake Mute"
                         checked={flags.selfMute}
-                        action={() => handleToggle("selfMute")}
+                        action={() => toggleFakeFlag("selfMute")}
                     />
                 );
             }
 
             if (data?.renderOutputDevices) {
-                children.push(
-                    <Menu.MenuSeparator />,
+                items.push(
                     <Menu.MenuCheckboxItem
-                        id="fake-deafen"
+                        key="vc-fake-deafen"
+                        id="vc-fake-deafen"
                         label="Fake Deafen"
                         checked={flags.selfDeaf}
-                        action={() => handleToggle("selfDeaf")}
+                        action={() => toggleFakeFlag("selfDeaf")}
                     />
+                );
+            }
+
+            if (items.length > 0) {
+                children.push(
+                    <Menu.MenuSeparator key="vc-fake-audio-sep" />,
+                    ...items
                 );
             }
         },
 
         "video-device-context"(children) {
+            const flags = getFakeVoiceFlags();
             children.push(
-                <Menu.MenuSeparator />,
+                <Menu.MenuSeparator key="vc-fake-video-sep" />,
                 <Menu.MenuCheckboxItem
-                    id="fake-video"
+                    key="vc-fake-video"
+                    id="vc-fake-video"
                     label="Fake Video"
                     checked={flags.selfVideo}
-                    action={() => handleToggle("selfVideo")}
+                    action={() => toggleFakeFlag("selfVideo")}
                 />
             );
-        }
+        },
     },
 
-    modifyVoiceState(voiceState: VoiceStatePayload): VoiceStatePayload {
-        return applyOverrides(voiceState, flags, settings.store.autoMute);
-    },
+    modifyVoiceState: modifyGatewayVoiceState,
+    modifyLocalVoiceState,
 
     patches: [
         {
             find: "voiceServerPing(){",
-            replacement: [
-                {
-                    match: /voiceStateUpdate\((\w+)\){(.{0,10})guildId:/,
-                    replace: "voiceStateUpdate($1){$1=$self.modifyVoiceState($1);$2guildId:"
-                }
-            ]
-        }
+            replacement: {
+                match: /voiceStateUpdate\((\i)\)\{(.{0,10})guildId:/,
+                replace: "voiceStateUpdate($1){$1=$self.modifyVoiceState($1);$2guildId:",
+            },
+        },
+        {
+            find: "isSelfMutedTemporarily(),selfDeaf:",
+            replacement: {
+                match: /(\i)\.merge\(\{selfMute:(\i),selfDeaf:(\i)\}\)/g,
+                replace: "$1.merge($self.modifyLocalVoiceState({selfMute:$2,selfDeaf:$3}))",
+            },
+        },
     ],
 
     start() {
-        flags = createDefaultFlags();
-        service = new VoiceStateService();
+        resetFakeVoiceState(false);
+        setAutoMuteChangeHandler(handleAutoMuteSettingChange);
     },
 
     stop() {
-        if (service) {
-            service.dispose();
-            service = null;
-        }
-        flags = createDefaultFlags();
-    }
+        setAutoMuteChangeHandler(null);
+        resetFakeVoiceState(true);
+    },
 });
